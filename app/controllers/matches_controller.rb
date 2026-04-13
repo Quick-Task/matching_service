@@ -1,0 +1,25 @@
+require 'grpc'
+require_relative '../../grpc/task_services_pb'
+require_relative '../../grpc/task_pb'
+
+class MatchesController < ApplicationController
+  def create
+    stub = TaskService::Stub.new('localhost:50052', :this_channel_is_insecure)
+
+    tasks = stub.get_tasks(Empty.new)
+
+    task_exists = tasks.tasks.any? { |t| t.id == params[:task_id] }
+
+    raise "Task no existe" unless task_exists
+
+    match = Match.create!(
+      user_id: params[:user_id],
+      task_id: params[:task_id],
+      status: "accepted"
+    )
+
+    puts "EVENT: task_accepted -> #{match.to_json}"
+
+    render json: match
+  end
+end

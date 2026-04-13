@@ -1,24 +1,55 @@
-# README
+# Matching Service
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+## Descripción
 
-Things you may want to cover:
+Servicio encargado de generar coincidencias entre usuarios y tareas.
 
-* Ruby version
+## Tecnologías utilizadas
 
-* System dependencies
+-   Ruby on Rails
+-   SQL Server
+-   gRPC
 
-* Configuration
+## Arquitectura
 
-* Database creation
+Este servicio forma parte de una arquitectura de microservicios. Se
+comunica con otros servicios mediante HTTP (REST) y gRPC según el caso,
+y se encuentra desacoplado del resto de componentes.
 
-* Database initialization
+## Despliegue
 
-* How to run the test suite
+### Requisitos
 
-* Services (job queues, cache servers, search engines, etc.)
+-   Docker instalado
+-   Red Docker creada:
 
-* Deployment instructions
+``` bash
+docker network create micro_net
+```
 
-* ...
+### Construcción de la imagen
+
+``` bash
+docker build -t matching_service .
+```
+
+### Ejecución del contenedor
+
+``` bash
+docker run -d --name matching_service --network micro_net -p 3002:3000 matching_service
+```
+
+## Endpoints
+
+-   POST /matches
+
+## Ejemplos de uso
+
+``` bash
+curl -X POST http://localhost:4001/matches -H "Content-Type: application/json" -d '{"user_id":1,"task_id":1}'
+```
+
+## Flujo dentro del sistema
+
+Valida tareas mediante gRPC y genera automáticamente un chat tras crear
+el match.

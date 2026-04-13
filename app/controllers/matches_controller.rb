@@ -8,7 +8,10 @@ require 'json'
 
 class MatchesController < ApplicationController
   def create
-    stub = TaskService::Stub.new('localhost:50052', :this_channel_is_insecure)
+    stub = TaskService::Stub.new(
+      'task_service:50052',
+      :this_channel_is_insecure
+    )
 
     tasks = stub.get_tasks(Empty.new)
 
@@ -22,7 +25,7 @@ class MatchesController < ApplicationController
       status: "accepted"
     )
 
-    uri = URI("http://localhost:3003/messages")
+    uri = URI("http://chat_service:3000/messages")
 
     Net::HTTP.post(
       uri,

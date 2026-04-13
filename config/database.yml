@@ -13,16 +13,18 @@
 # gem "pg"
 #
 default: &default
-  adapter: postgresql
-  encoding: unicode
-  # For details on connection pooling, see Rails configuration guide
-  # https://guides.rubyonrails.org/configuring.html#database-pooling
-  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  adapter: sqlserver
+  host: sqlserver
+  username: sa
+  password: YourPassword123
+  port: 1433
+  timeout: 5000
+  encoding: utf8
 
 
 development:
   <<: *default
-  database: matching_service_development
+  database: matching_service_db
 
   # The specified database role being used to connect to PostgreSQL.
   # To create additional roles in PostgreSQL see `$ createuser --help`.

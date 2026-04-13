@@ -17,6 +17,10 @@ gem "puma", ">= 5.0"
 gem "grpc"
 gem "grpc-tools"
 
+# SQL Server
+gem 'activerecord-sqlserver-adapter'
+gem 'tiny_tds'
+
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 

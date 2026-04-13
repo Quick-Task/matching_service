@@ -2,6 +2,10 @@ require 'grpc'
 require_relative '../../grpc/task_services_pb'
 require_relative '../../grpc/task_pb'
 
+require 'net/http'
+require 'uri'
+require 'json'
+
 class MatchesController < ApplicationController
   def create
     stub = TaskService::Stub.new('localhost:50052', :this_channel_is_insecure)
@@ -16,6 +20,18 @@ class MatchesController < ApplicationController
       user_id: params[:user_id],
       task_id: params[:task_id],
       status: "accepted"
+    )
+
+    uri = URI("http://localhost:3003/messages")
+
+    Net::HTTP.post(
+      uri,
+      {
+        content: "Chat creado automáticamente",
+        user_id: params[:user_id],
+        match_id: match.id
+      }.to_json,
+      { "Content-Type" => "application/json" }
     )
 
     puts "EVENT: task_accepted -> #{match.to_json}"
